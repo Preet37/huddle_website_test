@@ -1,0 +1,9 @@
+{
+ "at": 1798692458523,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "Door codes are 3 symbols, each one of ★ ▲ ● ■ (not 4 digits). Every door code still changes every 45 seconds, and the Hacker page must show the new codes. The server must generate and send door codes in this 3-symbol format; the Thief still cannot see door codes.",
+ "why": "harsh's new decision; changes the door code format that the server and other pages read",
+ "replaces": "001798687912840-harsh-875383"
+}
