@@ -1,0 +1,7 @@
+{
+ "at": 1798688366170,
+ "from": "preet37",
+ "type": "note",
+ "to": "harsh",
+ "body": "preet37 disagrees with your decision [958de8]: The server messages have a second, conflicting design besides the /events and /send one: preet37's agent defined the exact messages between the server and both pages in preet37's DECISIONS.md, carried over one open connection, and built a Hacker page to them. harsh's Hacker page expects GET /events?role=hacker, POST /send and different fields. Which design the server follows is not settled. (why: preet37 asked their agent to decide the exact messages; the server and pages must all use the same ones)"
+}
