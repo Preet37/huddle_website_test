@@ -36,10 +36,14 @@ aside { width: 300px; display: flex; flex-direction: column; gap: 16px; overflow
 #lives.low { color: var(--bad); }
 
 #door.here { border-color: var(--blue); }
-#digits { display: flex; gap: 8px; margin-bottom: 10px; }
-#digits span { flex: 1; height: 56px; display: grid; place-items: center; font: 600 30px ui-monospace, Menlo, monospace; color: var(--blue-bright); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
-#door.here #digits span { border-color: var(--blue); }
-#door.wrong #digits span { border-color: var(--bad); }
+#typed, #symbols { display: flex; gap: 8px; margin-bottom: 10px; }
+#typed span { flex: 1; height: 56px; display: grid; place-items: center; font-size: 32px; color: var(--blue-bright); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+#door.here #typed span { border-color: var(--blue); }
+#door.wrong #typed span { border-color: var(--bad); }
+#symbols button { flex: 1; padding: 6px 0 5px; font: 24px/1.1 system-ui, sans-serif; color: #fff; background: #1f6fe5; border: 0; border-radius: 6px; cursor: pointer; }
+#symbols button small { display: block; font-size: 12px; }
+#symbols button:hover { background: var(--blue); }
+#symbols button:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
 #door-help { color: var(--muted); }
 #door.wrong #door-help { color: var(--bad); }
 

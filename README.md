@@ -14,6 +14,6 @@ node server.js
 
 1. The Thief opens http://localhost:4000/thief on the laptop running the server.
 2. The Hacker opens the address shown on the Thief's screen on the other laptop. Both laptops have to be on the same network.
-3. The Thief starts the game. Move with the arrow keys or W A S D, and type door codes with the number keys.
+3. The Thief starts the game. Move with the arrow keys or W A S D, and enter door codes by clicking the symbols or pressing 1 to 4.
 
 The rules and the messages between the pages and the server are in [DECISIONS.md](DECISIONS.md).

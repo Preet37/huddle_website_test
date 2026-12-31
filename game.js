@@ -8,6 +8,8 @@ const crypto = require('crypto');
 const GAME_MS = 4 * 60 * 1000;
 const LIVES = 3;
 const CODES_MS = 45000;
+const CODE_SYMBOLS = ['★', '▲', '●', '■'];
+const CODE_LENGTH = 3;
 const CAMERA_OFF_MS = 5000;
 const CAMERA_WAIT_MS = 10000;
 
@@ -54,12 +56,15 @@ const EXIT = { x: 740, y: 440 };
 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+const newCode = () => Array.from({ length: CODE_LENGTH }, () => CODE_SYMBOLS[crypto.randomInt(CODE_SYMBOLS.length)]).join('');
+
+// Every door gets a code that no door had just now, so an old one never works.
 function newCodes(old = {}) {
   const codes = {};
   const used = new Set(Object.values(old));
   for (const door of DOORS) {
     let code;
-    do code = String(crypto.randomInt(10000)).padStart(4, '0'); while (used.has(code));
+    do code = newCode(); while (used.has(code));
     used.add(code);
     codes[door.id] = code;
   }

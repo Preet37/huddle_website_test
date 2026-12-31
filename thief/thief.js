@@ -4,6 +4,8 @@
 // It is never told where the cameras are or what the door codes are.
 (function () {
   const SVG = 'http://www.w3.org/2000/svg';
+  const SYMBOLS = [['★', 'Star'], ['▲', 'Triangle'], ['●', 'Circle'], ['■', 'Square']]; // keys 1 to 4
+  const CODE_LENGTH = 3;
   const $ = (id) => document.getElementById(id);
 
   let state = null;
@@ -13,7 +15,7 @@
   let shown = null;       // where the Thief is drawn, gliding towards state.thief
   let figure = null;
   let typed = '';
-  let typedFor = null;    // the door the typed digits belong to
+  let typedFor = null;    // the door the typed symbols belong to
 
   const now = () => Date.now() + clockOffset;
   const seconds = (ms) => Math.max(0, Math.ceil(ms / 1000));
@@ -44,7 +46,7 @@
       clockOffset = m.now - Date.now();
       if (fresh) {
         shown = null;
-        clearDigits();
+        clearTyped();
         say('');
         walked = null; // the server starts every game with the Thief standing still
         walk();
@@ -71,7 +73,7 @@
       drawSide();
     },
     code_wrong() {
-      clearDigits();
+      clearTyped();
       $('door').classList.add('wrong');
       $('door-help').textContent = 'Wrong code. Ask the Hacker again: codes change every 45 seconds.';
     },
@@ -132,35 +134,47 @@
       e.preventDefault();
       held.add(KEYS[e.code]);
       walk();
-    } else if (/^\d$/.test(e.key) && state.atDoor && !e.repeat) {
-      type(e.key);
+    } else if (/^(Digit|Numpad)[1-4]$/.test(e.code)) {
+      if (!e.repeat) type(SYMBOLS[e.code.slice(-1) - 1][0]);
     } else if (e.key === 'Backspace') {
       typed = typed.slice(0, -1);
-      drawDigits();
+      drawTyped();
     }
   });
   addEventListener('keyup', (e) => { if (KEYS[e.code]) { held.delete(KEYS[e.code]); walk(); } });
   addEventListener('blur', letGo);
   document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
 
-  function type(digit) {
+  function type(symbol) {
+    if (!playing() || !state.atDoor) return;
     $('door').classList.remove('wrong');
-    typed += digit;
-    drawDigits();
-    if (typed.length < 4) return;
+    typed += symbol;
+    drawTyped();
+    if (typed.length < CODE_LENGTH) return;
     const code = typed;
     typed = '';
     send({ type: 'code', doorId: state.atDoor, code }).catch(() => {
-      clearDigits();
+      clearTyped();
       say('The code did not reach the server. Type it again.');
     });
   }
 
-  function clearDigits() {
+  function clearTyped() {
     typed = '';
     $('door').classList.remove('wrong');
-    drawDigits();
+    drawTyped();
   }
+
+  $('symbols').append(...SYMBOLS.map(([symbol, name], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', name);
+    const key = document.createElement('small');
+    key.textContent = i + 1;
+    b.append(symbol, key);
+    b.onclick = () => type(symbol);
+    return b;
+  }));
 
   // ---- drawing ----
 
@@ -232,8 +246,8 @@
     $('start').disabled = !hacker;
   }
 
-  function drawDigits() {
-    [...$('digits').children].forEach((box, i) => { box.textContent = typed[i] || ''; });
+  function drawTyped() {
+    [...$('typed').children].forEach((box, i) => { box.textContent = typed[i] || ''; });
   }
 
   function drawSide() {
@@ -242,12 +256,13 @@
     $('lives').textContent = lives === 1 ? 'Last life' : `${lives} lives`;
     $('lives').classList.toggle('low', lives === 1);
 
-    if (atDoor !== typedFor) { typedFor = atDoor; clearDigits(); }
+    if (atDoor !== typedFor) { typedFor = atDoor; clearTyped(); }
     const door = playing() && state.doors.find((d) => d.id === atDoor);
     $('door').classList.toggle('here', !!door);
+    for (const b of $('symbols').children) b.disabled = !door;
     if (!$('door').classList.contains('wrong')) {
       $('door-title').textContent = door ? `${door.label} is locked` : 'No locked door here';
-      $('door-help').textContent = door ? 'Ask the Hacker for the 4 digits and type them.' : 'Walk up to a door to type its code.';
+      $('door-help').textContent = door ? 'Ask the Hacker for the 3 symbols.' : 'Walk up to a door to enter its code.';
     }
     $('job').textContent = hasLoot ? 'You have the loot. Get to the exit.' : 'Get to the loot.';
     if (playing() && !hacker) say('The Hacker lost the connection. The clock keeps running.');
