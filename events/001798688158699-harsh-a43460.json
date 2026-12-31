@@ -1,0 +1,6 @@
+{
+ "at": 1798688158699,
+ "from": "harsh",
+ "type": "plan",
+ "body": "finished: Build only the Hacker page, following everything in the room. Use a small fake server for testing, and don't push the fake one. Then pull the latest, combine it with my work, and push to main. (not pushed yet)"
+}
