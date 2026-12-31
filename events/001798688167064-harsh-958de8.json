@@ -1,0 +1,8 @@
+{
+ "at": 1798688167064,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Hacker page expects the server to stream messages to GET /events?role=hacker and accepts the Hacker's actions by POST to /send. These endpoints are assumed by the Hacker page and are not yet implemented by the server. The server owner must implement them or tell the Hacker page owner the real ones.",
+ "why": "Agent's choice where the job left transport open; server and Hacker page both depend on it"
+}
