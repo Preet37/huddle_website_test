@@ -1,0 +1,8 @@
+{
+ "at": 1798692536285,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Hacker page expects each door code in messages from the server as one string of 3 symbols, each one of ★ ▲ ● ■, written together with no separators, for example \"★▲●\". It is not sent as an array or as separate fields. The server must send door codes in this form, and the Thief page's code entry must send the code in the same form. The Hacker page shows the string as received.",
+ "why": "Agent's choice of wire format where the job left it open; the server and Thief page both read or write door codes. harsh can adjust if preet37 picks a different format."
+}
