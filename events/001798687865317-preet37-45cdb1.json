@@ -1,0 +1,8 @@
+{
+ "at": 1798687865317,
+ "from": "preet37",
+ "type": "decision",
+ "kind": "decision",
+ "body": "One server runs the game for both the Thief page and the Hacker page. Its owner is the person who also owns the Thief page; a teammate owns the Hacker page.",
+ "why": "Person stated the architecture and who owns each part."
+}
