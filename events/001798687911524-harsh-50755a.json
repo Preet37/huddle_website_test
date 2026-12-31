@@ -1,0 +1,8 @@
+{
+ "at": 1798687911524,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Hacker can switch off one camera at a time. The camera stays off for 5 seconds. After that the Hacker must wait 10 seconds before switching off another camera.",
+ "why": "harsh stated this as a game rule and limit for the Hacker"
+}
