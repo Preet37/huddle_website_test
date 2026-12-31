@@ -1,0 +1,8 @@
+{
+ "at": 1798687866856,
+ "from": "preet37",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The game is built in plain Node with no frameworks.",
+ "why": "Person's technology decision."
+}
