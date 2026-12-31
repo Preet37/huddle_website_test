@@ -1,0 +1,8 @@
+{
+ "at": 1798688170963,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Hacker page does not show the Thief's position on the map, because no decision has been made on it. The Thief's position is not sent to the Hacker unless the team decides otherwise.",
+ "why": "Open question raised by the agent; affects what the server sends and what the Thief page reports"
+}
