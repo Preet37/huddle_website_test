@@ -1,0 +1,8 @@
+{
+ "at": 1798687529575,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The website's main color is dark blue. The exact shade/value has not been specified.",
+ "why": "Person stated this as a design decision for the website; other parts of the product should follow it."
+}
