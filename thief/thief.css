@@ -1,0 +1,85 @@
+/* Same colors as the Hacker page, so the two look like one game. */
+:root {
+  --bg: #070d1f;
+  --panel: #0e1833;
+  --line: #1c2c58;
+  --text: #d7e3ff;
+  --muted: #8b9fcf;
+  --blue: #3d8bff;
+  --blue-bright: #6fb1ff;
+  --bad: #ff5c6c;
+  --ok: #4ade80;
+  --loot: #ffd166;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+h1, h2, p { margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; letter-spacing: 4px; color: var(--blue-bright); }
+.conn { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.conn.online { color: var(--ok); }
+.conn.offline { color: var(--bad); }
+
+main { flex: 1; display: flex; gap: 16px; padding: 16px; min-height: 0; }
+#mapwrap { flex: 1; position: relative; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+#mapwrap.spotted { animation: spotted 900ms ease-out; }
+@keyframes spotted { 0%, 35% { border-color: var(--bad); box-shadow: inset 0 0 0 6px var(--bad); } }
+#map { width: 100%; height: 100%; display: block; }
+
+aside { width: 300px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.panel h2 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.panel p { font-size: 15px; line-height: 1.4; }
+#time { font-size: 60px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+#time.low { color: var(--bad); }
+#lives { margin-top: 8px; font-size: 18px; }
+#lives.low { color: var(--bad); }
+
+#door.here { border-color: var(--blue); }
+#digits { display: flex; gap: 8px; margin-bottom: 10px; }
+#digits span { flex: 1; height: 56px; display: grid; place-items: center; font: 600 30px ui-monospace, Menlo, monospace; color: var(--blue-bright); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+#door.here #digits span { border-color: var(--blue); }
+#door.wrong #digits span { border-color: var(--bad); }
+#door-help { color: var(--muted); }
+#door.wrong #door-help { color: var(--bad); }
+
+#cameras { margin-top: 10px; color: var(--muted); }
+#cameras.off { color: var(--ok); }
+.message { margin-top: 10px; min-height: 42px; color: var(--bad); }
+.keys { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* Before and after a game */
+#cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 8%; background: rgb(7 13 31 / 0.9); }
+#cover.hidden { display: none; }
+#cover h2 { font-size: clamp(32px, 5vw, 60px); line-height: 1.05; }
+#cover p { font-size: 18px; line-height: 1.5; max-width: 32em; }
+#cover-hacker { color: var(--blue-bright); overflow-wrap: anywhere; }
+#start { margin-top: 8px; padding: 12px 24px; font: 600 18px system-ui, sans-serif; color: #fff; background: #1f6fe5; border: 0; border-radius: 6px; cursor: pointer; }
+#start:hover { background: var(--blue); }
+#start:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+/* Map */
+.wall { fill: #16254d; stroke: #24397a; }
+.floor { fill: #0a1330; stroke: var(--line); }
+#map text { fill: var(--text); font-size: 13px; text-anchor: middle; }
+.door rect { fill: #0b1736; stroke: var(--blue); stroke-width: 2; }
+.door .letter { font-size: 16px; font-weight: 700; dominant-baseline: central; }
+.door.here rect { fill: var(--blue); }
+.door.open rect { fill: none; stroke-dasharray: 3 4; opacity: 0.6; }
+.door.open text { opacity: 0.6; }
+.loot path { fill: var(--loot); }
+.exit rect { fill: none; stroke: var(--ok); stroke-width: 2.5; }
+.exit.now rect { fill: rgb(74 222 128 / 0.35); }
+.thief circle { fill: #fff; }
+.thief rect { fill: var(--bg); }
+.thief .eye { fill: #fff; }
+.thief .bag { fill: var(--loot); }
+
+@media (max-width: 800px) {
+  body { height: auto; min-height: 100vh; }
+  main { flex-direction: column; }
+  #mapwrap { flex: none; aspect-ratio: 8 / 5; }
+  aside { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { #mapwrap.spotted { animation-timing-function: step-end; } }

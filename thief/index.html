@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thief</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/thief/thief.css">
+</head>
+<body>
+  <header>
+    <h1>THIEF</h1>
+    <div id="conn" class="conn offline">connecting…</div>
+  </header>
+  <main>
+    <section id="mapwrap">
+      <svg id="map" role="img" aria-label="Floor plan" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="cover">
+        <h2 id="cover-title"></h2>
+        <p id="cover-text"></p>
+        <p id="cover-hacker"></p>
+        <button id="start" type="button"></button>
+      </div>
+    </section>
+    <aside>
+      <div class="panel">
+        <div id="time" role="timer">4:00</div>
+        <div id="lives"></div>
+      </div>
+      <div class="panel" id="door">
+        <h2 id="door-title"></h2>
+        <div id="digits" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p id="door-help"></p>
+      </div>
+      <div class="panel">
+        <h2>Your job</h2>
+        <p id="job"></p>
+        <p id="cameras"></p>
+        <p id="message" class="message" role="status"></p>
+      </div>
+      <p class="keys">Move with the arrow keys or W A S D. Type door codes with the number keys.</p>
+    </aside>
+  </main>
+  <script src="/thief/thief.js"></script>
+</body>
+</html>
