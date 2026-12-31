@@ -1,0 +1,8 @@
+{
+ "at": 1798692453906,
+ "from": "preet37",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The game map and every message between the server and the pages are defined in DECISIONS.md.",
+ "why": "Agent set the map, which nobody had specified, and documented it with the messages"
+}
