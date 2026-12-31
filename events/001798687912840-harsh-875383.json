@@ -1,0 +1,8 @@
+{
+ "at": 1798687912840,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "Door codes are 4 digits. Every door code changes every 45 seconds, and the Hacker page must show the new codes.",
+ "why": "harsh stated this as a game rule"
+}
