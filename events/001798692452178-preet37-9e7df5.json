@@ -1,0 +1,8 @@
+{
+ "at": 1798692452178,
+ "from": "preet37",
+ "type": "decision",
+ "kind": "decision",
+ "body": "When a camera sees the Thief, the Thief goes back to the start.",
+ "why": "Agent's choice, as nobody had set what happens when a camera sees the Thief"
+}
