@@ -1,0 +1,8 @@
+{
+ "at": 1798687863736,
+ "from": "preet37",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Thief page is at route /thief and the Hacker page is at route /hacker.",
+ "why": "Person's decision on page routes."
+}
