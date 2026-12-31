@@ -12,6 +12,8 @@
   const S = { map: null, cameras: [], doors: [], codes: {}, nextCodeChangeAt: 0, readyAt: 0 };
 
   function now() { return Date.now() + clockOffset; }
+  // A door code is 3 symbols (★ ▲ ● ■). Show them spaced apart so they are easy to read aloud.
+  function showCode(code) { return code ? Array.from(code).join(' ') : '· · ·'; }
   function secs(ms) { return Math.max(0, Math.ceil(ms / 1000)); }
   function el(name, attrs, text) {
     const e = document.createElementNS(SVG, name);
@@ -47,9 +49,9 @@
     });
     S.doors.forEach(function (d) {
       const g = el('g', { class: 'door', 'data-id': d.id });
-      g.appendChild(el('rect', { x: d.x - 14, y: d.y - 14, width: 28, height: 28, rx: 4 }));
+      g.appendChild(el('rect', { x: d.x - 28, y: d.y - 14, width: 56, height: 28, rx: 4 }));
       g.appendChild(el('text', { x: d.x, y: d.y - 20 }, d.label || d.id));
-      g.appendChild(el('text', { class: 'doorcode', x: d.x, y: d.y + 5 }, S.codes[d.id] || '----'));
+      g.appendChild(el('text', { class: 'doorcode', x: d.x, y: d.y + 4 }, showCode(S.codes[d.id])));
       svg.appendChild(g);
     });
     S.cameras.forEach(function (c) {
@@ -79,7 +81,7 @@
     S.doors.forEach(function (d) {
       const li = html('li');
       li.appendChild(html('span', '', d.label || d.id));
-      const code = html('span', 'code', S.codes[d.id] || '----');
+      const code = html('span', 'code', showCode(S.codes[d.id]));
       code.dataset.id = d.id;
       li.appendChild(code);
       doors.appendChild(li);

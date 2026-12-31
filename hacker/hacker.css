@@ -36,7 +36,7 @@ li { display: flex; justify-content: space-between; align-items: center; padding
 li button { background: var(--blue); color: #fff; border: 0; border-radius: 5px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
 li button:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
 li.off { border-color: var(--off); color: var(--off); }
-.code { font-family: ui-monospace, Menlo, monospace; font-size: 20px; letter-spacing: 4px; color: var(--blue-bright); }
+.code { font-family: system-ui, sans-serif; font-size: 24px; white-space: nowrap; color: var(--blue-bright); }
 .code.changed { animation: flash 1s; }
 @keyframes flash { from { color: #fff; text-shadow: 0 0 10px var(--blue-bright); } to { color: var(--blue-bright); text-shadow: none; } }
 /* map */
@@ -49,4 +49,4 @@ li.off { border-color: var(--off); color: var(--off); }
 .cam.off .cone { fill: transparent; stroke: transparent; }
 .cam text, .door text { fill: var(--text); font-size: 12px; text-anchor: middle; pointer-events: none; }
 .door rect { fill: #0b1736; stroke: var(--blue); stroke-width: 2; }
-.door .doorcode { font-family: ui-monospace, Menlo, monospace; fill: var(--blue-bright); font-size: 13px; }
+.door .doorcode { font-family: system-ui, sans-serif; fill: var(--blue-bright); font-size: 14px; }
