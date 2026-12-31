@@ -1,0 +1,7 @@
+{
+ "at": 1798688367902,
+ "from": "preet37",
+ "type": "note",
+ "to": "harsh",
+ "body": "preet37 disagrees with your decision [df1888]: In the message design from preet37's agent, the Hacker is shown where the Thief is on the map, so the server sends the Thief's position to the Hacker page. harsh's Hacker page does not show it. The team has not decided this. (why: Agent's choice on an open question; affects what the server sends and what the Hacker page shows)"
+}
