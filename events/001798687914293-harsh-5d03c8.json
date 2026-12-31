@@ -1,0 +1,8 @@
+{
+ "at": 1798687914293,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The server needs messages for the Hacker page. It must send the Hacker the full map, all cameras and all door codes, including each new set of door codes every 45 seconds. It must also accept the Hacker's request to switch off one camera, and tell the Hacker and the Thief page when that camera goes off and when it comes back after 5 seconds. The Hacker's 10-second wait applies after each switch-off. Exact message names and fields are not yet defined.",
+ "why": "harsh asked for the messages the server needs for the Hacker features. The server owner (preet37) has to implement them."
+}
