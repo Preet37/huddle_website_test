@@ -1,0 +1,8 @@
+{
+ "at": 1798688168408,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The `state` message sent to the Hacker must include a `now` field (the server's clock) so both laptops count down against the server's clock. It must also include `readyAt` (when the Hacker may switch off another camera) and `offUntil` (when the switched-off camera comes back). Each camera in `state` must have `x`, `y` and `label`.",
+ "why": "Agent's choice of message fields where the job left them undefined; the server must send them"
+}
