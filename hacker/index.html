@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacker</title>
+  <link rel="stylesheet" href="/hacker/hacker.css">
+</head>
+<body>
+  <header>
+    <h1>HACKER</h1>
+    <div id="conn" class="conn offline">connecting…</div>
+  </header>
+  <main>
+    <section id="mapwrap">
+      <svg id="map" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="waiting">Waiting for the game…</div>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Cameras</h2>
+        <div id="camstatus" class="status">Ready</div>
+        <div class="bar"><div id="cambar"></div></div>
+        <p id="message" class="message"></p>
+        <ul id="cams"></ul>
+      </div>
+      <div class="panel">
+        <h2>Door codes</h2>
+        <div id="codestatus" class="status">Changes in –</div>
+        <div class="bar"><div id="codebar"></div></div>
+        <ul id="doors"></ul>
+      </div>
+    </aside>
+  </main>
+  <script src="/hacker/net.js"></script>
+  <script src="/hacker/hacker.js"></script>
+</body>
+</html>
