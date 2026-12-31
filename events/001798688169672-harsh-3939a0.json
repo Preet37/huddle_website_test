@@ -1,0 +1,8 @@
+{
+ "at": 1798688169672,
+ "from": "harsh",
+ "type": "decision",
+ "kind": "decision",
+ "body": "The Hacker page shows an error message when the server refuses a camera switch-off request, so the server must refuse invalid switch-off requests (for example, while another camera is off or during the 10-second wait) with an error reply.",
+ "why": "Agent's choice about refusal handling; server must send the refusal"
+}
